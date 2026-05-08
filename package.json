@@ -1,0 +1,20 @@
+{
+  "name": "sim-ui-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "pnpm -C frontend-user dev",
+    "build": "pnpm -C packages/sim-ui build && pnpm -C frontend-user build",
+    "build:lib": "pnpm -C packages/sim-ui build",
+    "build:site": "pnpm -C frontend-user build",
+    "preview": "pnpm -C frontend-user preview"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
