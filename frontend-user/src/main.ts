@@ -2,7 +2,6 @@ import { createApp } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
 import App from "./App.vue";
 import SimUI from "sim-ui";
-import "sim-ui/dist/style.css";
 import "./style.css";
 
 const router = createRouter({

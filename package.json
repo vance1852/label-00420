@@ -1,0 +1,22 @@
+{
+  "name": "sim-ui-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter frontend-user dev",
+    "build:ui": "pnpm --filter sim-ui build",
+    "build:docs": "pnpm --filter frontend-user build",
+    "build": "pnpm build:ui && pnpm build:docs",
+    "preview": "pnpm --filter frontend-user preview"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "vite-plugin-dts": "^3.7.0",
+    "vue": "^3.4.0",
+    "vue-router": "^4.3.0"
+  },
+  "packageManager": "pnpm@8.15.0"
+}
