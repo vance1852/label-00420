@@ -7,17 +7,16 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      include: ["src/**/*.ts", "src/**/*.vue"],
-      outDir: "dist",
-      staticImport: true,
       insertTypesEntry: true,
+      tsconfigPath: resolve(__dirname, "../../tsconfig.json"),
     }),
   ],
   build: {
     lib: {
       entry: resolve(__dirname, "src/index.ts"),
       name: "SimUI",
-      fileName: "sim-ui",
+      fileName: (format) => `index.${format}.js`,
+      formats: ["es", "umd"],
     },
     rollupOptions: {
       external: ["vue"],
@@ -25,9 +24,8 @@ export default defineConfig({
         globals: {
           vue: "Vue",
         },
-        exports: "named",
+        assetFileNames: "style.css",
       },
     },
-    cssCodeSplit: false,
   },
 });

@@ -1,22 +1,15 @@
 {
-  "name": "sim-ui-docs",
+  "name": "frontend-user",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 8081",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --port 8081"
   },
   "dependencies": {
     "sim-ui": "workspace:*",
-    "vue": "^3.4.27",
-    "vue-router": "^4.3.2"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.4",
-    "typescript": "^5.4.5",
-    "vite": "^5.2.11",
-    "vue-tsc": "^2.0.19"
+    "vue": "^3.4.0",
+    "vue-router": "^4.3.0"
   }
 }
