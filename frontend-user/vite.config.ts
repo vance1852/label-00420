@@ -5,20 +5,27 @@ import { resolve } from "path";
 export default defineConfig({
   plugins: [vue()],
   resolve: {
-    alias: {
-      "sim-ui/dist/style.css": resolve(
-        __dirname,
-        "../packages/sim-ui/src/styles/index.css",
-      ),
-      "sim-ui": resolve(__dirname, "../packages/sim-ui/src/index.ts"),
-    },
+    alias: [
+      {
+        find: "sim-ui/dist/style.css",
+        replacement: resolve(
+          __dirname,
+          "../packages/sim-ui/src/styles/index.css",
+        ),
+      },
+      {
+        find: "sim-ui",
+        replacement: resolve(__dirname, "../packages/sim-ui/src/index.ts"),
+      },
+      {
+        find: "@",
+        replacement: resolve(__dirname, "src"),
+      },
+    ],
+    dedupe: ["vue"],
   },
   server: {
-    port: 8081,
-    host: "0.0.0.0",
-  },
-  preview: {
-    port: 8081,
-    host: "0.0.0.0",
+    port: 5173,
+    open: true,
   },
 });
